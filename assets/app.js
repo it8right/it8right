@@ -253,17 +253,37 @@
       if (!snake.some((s) => s[0] === x && s[1] === y)) free.push([x, y]);
     food = free[Math.floor(Math.random() * free.length)];
   }
+  const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
   function autoDir() {
-    const [hx, hy] = snake[0], neck = snake[1];
-    const opts = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    // BFS on the BOUNDED grid (walls are walls): find a route to the apple
+    // that never crosses a wall, and take its first step.
+    const k = (x, y) => x * N + y;
+    const blocked = new Set([k(snake[1][0], snake[1][1])]);   // neck: no reverse
+    const seen = new Set([k(snake[0][0], snake[0][1])]);
+    const q = [[snake[0][0], snake[0][1], -1]];               // x, y, first step index
+    for (let qi = 0; qi < q.length; qi++) {
+      const x = q[qi][0], y = q[qi][1], first = q[qi][2];
+      for (let i = 0; i < 4; i++) {
+        const nx = x + DIRS[i][0], ny = y + DIRS[i][1];
+        if (nx < 0 || nx >= N || ny < 0 || ny >= N) continue;  // wall: never pass
+        if (blocked.has(k(nx, ny)) || seen.has(k(nx, ny))) continue;
+        const fd = first < 0 ? i : first;
+        if (nx === food[0] && ny === food[1]) return DIRS[fd];  // step along the path
+        seen.add(k(nx, ny));
+        q.push([nx, ny, fd]);
+      }
+    }
+    return wallCross();   // truly cornered: cross a wall as a last resort
+  }
+  function wallCross() {
+    const hx = snake[0][0], hy = snake[0][1], neck = snake[1];
     let best = null, bd = 1e9;
-    for (const d of opts) {
+    for (const d of DIRS) {
       const nx = (hx + d[0] + N) % N, ny = (hy + d[1] + N) % N;
-      if (nx === neck[0] && ny === neck[1]) continue;           // no reverse
+      if (nx === neck[0] && ny === neck[1]) continue;          // no reverse
       const dx = Math.min(Math.abs(nx - food[0]), N - Math.abs(nx - food[0]));
       const dy = Math.min(Math.abs(ny - food[1]), N - Math.abs(ny - food[1]));
-      const dist = dx + dy;
-      if (dist < bd) { bd = dist; best = d; }
+      if (dx + dy < bd) { bd = dx + dy; best = d; }
     }
     return best || dir;
   }
