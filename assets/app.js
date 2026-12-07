@@ -1,6 +1,6 @@
 /* ============================================================
    IT8RIGHT 95 — desktop shell
-   boot, window manager, start menu, terminal, snake, webgl
+   boot, window manager, start menu, terminal, webgl
    ============================================================ */
 (function () {
   "use strict";
@@ -42,7 +42,7 @@
     booted = true;
     splash.classList.add("hidden");
     desktop.classList.remove("hidden");
-    ["dos", "gl", "snake"].forEach(openWin);
+    ["dos", "gl"].forEach(openWin);
     requestAnimationFrame(() => setTimeout(clampAll, 30));
   }
   bootEl.addEventListener("click", () => toSplash());
@@ -96,7 +96,6 @@
     if (!w.task) addTask(w, id);
     syncTasks();
     if (id === "dos") typeTerminal();
-    if (id === "snake") snakeRun();
     if (id === "gl") glRun();
   }
   function closeWin(id) {
@@ -233,106 +232,6 @@
       })();
     })();
   }
-
-  /* ---------------- snake: 5x5, 3 cells, never grows ---------------- */
-  const N = 5, CELL = 30;
-  const sc = $("#snake"), sctx = sc.getContext("2d");
-  let snake, dir, nextDir, food, eaten, manual, lastKey, sTimer = null, sRunning = false;
-
-  function snakeReset() {
-    snake = [[1, 2], [2, 2], [3, 2]];   // head first
-    dir = [-1, 0]; nextDir = [-1, 0];
-    eaten = 0; manual = false; lastKey = 0;
-    spawnFood();
-    drawSnake();
-    $("#eaten").textContent = "0";
-  }
-  function spawnFood() {
-    const free = [];
-    for (let x = 0; x < N; x++) for (let y = 0; y < N; y++)
-      if (!snake.some((s) => s[0] === x && s[1] === y)) free.push([x, y]);
-    food = free[Math.floor(Math.random() * free.length)];
-  }
-  const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-  function autoDir() {
-    // BFS on the BOUNDED grid (walls are walls): find a route to the apple
-    // that never crosses a wall, and take its first step.
-    const k = (x, y) => x * N + y;
-    const blocked = new Set([k(snake[1][0], snake[1][1])]);   // neck: no reverse
-    const seen = new Set([k(snake[0][0], snake[0][1])]);
-    const q = [[snake[0][0], snake[0][1], -1]];               // x, y, first step index
-    for (let qi = 0; qi < q.length; qi++) {
-      const x = q[qi][0], y = q[qi][1], first = q[qi][2];
-      for (let i = 0; i < 4; i++) {
-        const nx = x + DIRS[i][0], ny = y + DIRS[i][1];
-        if (nx < 0 || nx >= N || ny < 0 || ny >= N) continue;  // wall: never pass
-        if (blocked.has(k(nx, ny)) || seen.has(k(nx, ny))) continue;
-        const fd = first < 0 ? i : first;
-        if (nx === food[0] && ny === food[1]) return DIRS[fd];  // step along the path
-        seen.add(k(nx, ny));
-        q.push([nx, ny, fd]);
-      }
-    }
-    return wallCross();   // truly cornered: cross a wall as a last resort
-  }
-  function wallCross() {
-    const hx = snake[0][0], hy = snake[0][1], neck = snake[1];
-    let best = null, bd = 1e9;
-    for (const d of DIRS) {
-      const nx = (hx + d[0] + N) % N, ny = (hy + d[1] + N) % N;
-      if (nx === neck[0] && ny === neck[1]) continue;          // no reverse
-      const dx = Math.min(Math.abs(nx - food[0]), N - Math.abs(nx - food[0]));
-      const dy = Math.min(Math.abs(ny - food[1]), N - Math.abs(ny - food[1]));
-      if (dx + dy < bd) { bd = dx + dy; best = d; }
-    }
-    return best || dir;
-  }
-  function snakeStep() {
-    if (manual && performance.now() - lastKey > 4000) manual = false;
-    $("#auto").textContent = manual ? "MANUAL" : "AUTO";
-    if (manual) { dir = nextDir; } else { dir = autoDir(); nextDir = dir; }
-    const [hx, hy] = snake[0];
-    const nx = (hx + dir[0] + N) % N, ny = (hy + dir[1] + N) % N;
-    const grown = (nx === food[0] && ny === food[1]);
-    // length is LOCKED at 3 — eating never grows it
-    snake = [[nx, ny], snake[0], snake[1]];
-    if (grown) { eaten++; $("#eaten").textContent = eaten; spawnFood(); }
-    drawSnake();
-  }
-  function drawSnake() {
-    sctx.fillStyle = "#000"; sctx.fillRect(0, 0, N * CELL, N * CELL);
-    sctx.strokeStyle = "#303030"; sctx.lineWidth = 1;
-    for (let i = 1; i < N; i++) {
-      sctx.beginPath(); sctx.moveTo(i * CELL + .5, 0); sctx.lineTo(i * CELL + .5, N * CELL); sctx.stroke();
-      sctx.beginPath(); sctx.moveTo(0, i * CELL + .5); sctx.lineTo(N * CELL, i * CELL + .5); sctx.stroke();
-    }
-    if (food) { sctx.fillStyle = "#808080"; sctx.fillRect(food[0] * CELL + 9, food[1] * CELL + 9, 12, 12); sctx.fillStyle = "#fff"; sctx.fillRect(food[0] * CELL + 9, food[1] * CELL + 9, 6, 6); }
-    snake.forEach((s, i) => {
-      const head = i === 0;
-      sctx.fillStyle = head ? "#ffffff" : "#c0c0c0";
-      sctx.fillRect(s[0] * CELL + 2, s[1] * CELL + 2, CELL - 4, CELL - 4);
-      sctx.fillStyle = head ? "#000" : "#808080";
-      sctx.fillRect(s[0] * CELL + 4, s[1] * CELL + 4, CELL - 8, CELL - 8);
-      sctx.fillStyle = head ? "#fff" : "#c0c0c0";
-      sctx.fillRect(s[0] * CELL + 6, s[1] * CELL + 6, CELL - 12, CELL - 12);
-    });
-  }
-  function snakeRun() {
-    if (sRunning) return;
-    sRunning = true;
-    if (!snake) snakeReset();
-    sTimer = setInterval(() => { const w = wins.snake; if (w && w.open && !w.min) snakeStep(); }, 200);
-  }
-  addEventListener("keydown", (e) => {
-    const w = wins.snake; if (!w || !w.open || w.min) return;
-    const k = e.key.toLowerCase();
-    const map = { arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] };
-    if (map[k]) {
-      const d = map[k];
-      if (!(d[0] === -dir[0] && d[1] === -dir[1])) { nextDir = d; manual = true; lastKey = performance.now(); }
-      e.preventDefault();
-    }
-  });
 
   /* ---------------- webgl: wireframe icosahedron ---------------- */
   function glRun() {

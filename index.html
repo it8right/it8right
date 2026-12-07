@@ -49,24 +49,6 @@
         <path d="M6 21 L16 16 L26 21"/>
       </g>
     </symbol>
-    <symbol id="g-snake" viewBox="0 0 32 32" shape-rendering="crispEdges">
-      <rect x="4" y="22" width="8" height="6" fill="#c0c0c0"/>
-      <rect x="10" y="16" width="8" height="8" fill="#c0c0c0"/>
-      <rect x="16" y="10" width="8" height="8" fill="#c0c0c0"/>
-      <rect x="22" y="6" width="6" height="6" fill="#fff"/>
-      <rect x="23" y="7" width="2" height="2" fill="#000"/>
-    </symbol>
-    <symbol id="g-tg" viewBox="0 0 32 32" shape-rendering="crispEdges">
-      <circle cx="16" cy="16" r="15" fill="#c0c0c0" stroke="#000"/>
-      <path d="M7 15 L25 8 L21 25 L15 19 Z" fill="#fff" stroke="#000"/>
-      <path d="M15 19 L25 8" stroke="#000" fill="none"/>
-      <path d="M15 19 L15 24 L17.5 21.5" fill="#c0c0c0" stroke="#000"/>
-    </symbol>
-    <symbol id="g-mail" viewBox="0 0 32 32" shape-rendering="crispEdges">
-      <rect x="3" y="7" width="26" height="18" fill="#c0c0c0" stroke="#000"/>
-      <path d="M3 8 L16 18 L29 8" fill="none" stroke="#000"/>
-      <path d="M3 8 L16 17 L29 8" fill="none" stroke="#fff"/>
-    </symbol>
     <symbol id="g-bin" viewBox="0 0 32 32" shape-rendering="crispEdges">
       <rect x="7" y="8" width="18" height="3" fill="#c0c0c0" stroke="#000"/>
       <rect x="13" y="5" width="6" height="3" fill="#c0c0c0" stroke="#000"/>
@@ -110,9 +92,6 @@
     <button class="icon" data-open="about" tabindex="0"><svg class="glyph"><use href="#g-pc"/></svg><span class="label">My&nbsp;Computer</span></button>
     <button class="icon" data-open="dos"   tabindex="0"><svg class="glyph"><use href="#g-dos"/></svg><span class="label">MS-DOS</span></button>
     <button class="icon" data-open="gl"    tabindex="0"><svg class="glyph"><use href="#g-gl"/></svg><span class="label">webgl.exe</span></button>
-    <button class="icon" data-open="snake" tabindex="0"><svg class="glyph"><use href="#g-snake"/></svg><span class="label">snake.exe</span></button>
-    <a class="icon" href="https://t.me/it8right" target="_blank" rel="noopener"><svg class="glyph"><use href="#g-tg"/></svg><span class="label">Telegram</span></a>
-    <a class="icon" href="mailto:nextupdeveloper@proton.me"><svg class="glyph"><use href="#g-mail"/></svg><span class="label">Mail</span></a>
     <button class="icon" data-open="bin"   tabindex="0"><svg class="glyph"><use href="#g-bin"/></svg><span class="label">Recycle&nbsp;Bin</span></button>
   </div>
 
@@ -155,18 +134,6 @@ e-mail   : nextupdeveloper@proton.me</div>
       </div>
     </section>
 
-    <!-- Snake -->
-    <section class="window" data-win="snake" data-title="snake.exe" data-icon="g-snake" style="left:520px;top:320px;width:200px">
-      <div class="titlebar"><svg class="tico"><use href="#g-snake"/></svg><span class="tt">snake.exe</span>
-        <button class="tbtn" data-act="min">_</button><button class="tbtn" data-act="max">&#9723;</button><button class="tbtn" data-act="close">&#10005;</button>
-      </div>
-      <div class="body">
-        <div id="snakeWrap"><canvas id="snake" width="150" height="150"></canvas></div>
-        <div class="stat"><span>eaten: <b id="eaten">0</b></span><span>len: <b>3</b>&nbsp;locked</span></div>
-        <div class="stat dim"><span>arrows / wasd to steer</span><span id="auto">AUTO</span></div>
-      </div>
-    </section>
-
     <!-- Recycle -->
     <section class="window" data-win="bin" data-title="Recycle Bin" data-icon="g-bin" style="left:360px;top:170px;width:300px">
       <div class="titlebar"><svg class="tico"><use href="#g-bin"/></svg><span class="tt">Recycle Bin</span>
@@ -183,7 +150,6 @@ e-mail   : nextupdeveloper@proton.me</div>
     <div class="side">IT8RIGHT&nbsp;95</div>
     <ul>
       <li data-open="dos"><svg class="tico" style="width:16px;height:16px"><use href="#g-dos"/></svg>MS-DOS Prompt</li>
-      <li data-open="snake"><svg class="tico" style="width:16px;height:16px"><use href="#g-snake"/></svg>snake.exe</li>
       <li data-open="gl"><svg class="tico" style="width:16px;height:16px"><use href="#g-gl"/></svg>webgl.exe</li>
       <li class="sep"></li>
       <li data-open="about"><svg class="tico" style="width:16px;height:16px"><use href="#g-pc"/></svg>about.txt</li>
