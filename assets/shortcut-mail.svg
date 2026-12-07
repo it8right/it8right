@@ -1,10 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 60" width="96" height="60" role="img" aria-label="Mail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 30" width="132" height="30" role="img" aria-label="Mail">
 <title>Mail</title>
-<rect x="0" y="0" width="96" height="60" fill="#000"/>
-<g transform="translate(32 2)" shape-rendering="crispEdges">
+<rect x="0.5" y="0.5" width="131" height="29" fill="#c0c0c0" stroke="#808080"/>
+<path d="M1 29 L1 1 L131 1" fill="none" stroke="#fff"/>
+<path d="M131 1 L131 29 L1 29" fill="none" stroke="#000"/>
+<g transform="translate(9 5) scale(0.625)" shape-rendering="crispEdges">
   <rect x="3" y="7" width="26" height="18" fill="#c0c0c0" stroke="#000"/>
   <path d="M3 8 L16 18 L29 8" fill="none" stroke="#000"/>
   <path d="M3 8 L16 17 L29 8" fill="none" stroke="#fff"/>
 </g>
-<text x="48" y="52" text-anchor="middle" font-family="Tahoma,'MS Sans Serif',Verdana,sans-serif" font-size="12" fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Mail</text>
+<text x="36" y="20" font-family="Tahoma,'MS Sans Serif',Verdana,sans-serif" font-size="13" fill="#000">Mail</text>
 </svg>
