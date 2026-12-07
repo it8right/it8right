@@ -233,35 +233,75 @@
     })();
   }
 
-  /* ---------------- webgl: wireframe icosahedron ---------------- */
+  /* ---------------- webgl: point-cloud galaxy ---------------- */
   function glRun() {
     const cv = $("#gl"); if (cv.dataset.init) return; cv.dataset.init = "1";
-    const gl = cv.getContext("webgl", { antialias: true, alpha: false });
+    const gl = cv.getContext("webgl", { antialias: false, alpha: false, depth: false });
     if (!gl) { $("#glWrap").innerHTML = '<span class="mono" style="color:#fff">webgl unavailable</span>'; return; }
 
-    const vs = "attribute vec3 p;uniform mat4 mvp;void main(){gl_Position=mvp*vec4(p,1.0);}";
-    const fs = "precision mediump float;void main(){gl_FragColor=vec4(1.0);}";
+    /* --- build the galaxy once, on the CPU, then never touch it again --- */
+    const N = 26000;                       // stars (one draw call)
+    const R0 = 0.46, R1 = 1.9;             // inner void, outer edge
+    const ARMS = 2, TWIST = 2.1;
+    const pos = new Float32Array(N * 3);
+    const br  = new Float32Array(N);
+    let seed = 19950101 >>> 0;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    const gauss = () => (rnd() + rnd() + rnd() + rnd() - 2) * 0.5;
+    for (let i = 0; i < N; i++) {
+      const r = R0 + (R1 - R0) * Math.pow(rnd(), 1.25);          // denser toward the inner void
+      const t = (r - R0) / (R1 - R0);
+      const arm = Math.floor(rnd() * ARMS) * (Math.PI * 2 / ARMS);
+      const ang = arm + r * TWIST + gauss() * 0.55 + (rnd() - 0.5) * 1.4;
+      pos[i * 3]     = Math.cos(ang) * r;
+      pos[i * 3 + 1] = gauss() * (0.05 + 0.05 * (1 - t));        // a thin disc
+      pos[i * 3 + 2] = Math.sin(ang) * r;
+      br[i] = (0.05 + 0.11 * rnd()) * (1 - 0.68 * t * t);        // dimmer, sparser outward
+    }
+
+    const vs =
+      "attribute vec3 aPos;" +
+      "attribute float aBright;" +
+      "uniform mat4 uMVP;uniform float uSize;uniform float uInner;uniform float uOuter;" +
+      "varying float vI;" +
+      "void main(){" +
+      "  gl_Position=uMVP*vec4(aPos,1.0);" +
+      "  float r=length(aPos.xz);" +
+      "  float fall=1.0-0.55*clamp((r-uInner)/(uOuter-uInner),0.0,1.0);" +
+      "  vI=aBright*fall;" +
+      "  gl_PointSize=uSize*(1.5/(0.9+r*0.5));" +
+      "}";
+    const fs =
+      "precision mediump float;varying float vI;" +
+      "void main(){" +
+      "  vec2 d=gl_PointCoord-vec2(0.5);" +
+      "  float a=smoothstep(0.5,0.1,length(d));" +
+      "  gl_FragColor=vec4(1.0,1.0,1.0,a*vI);" +
+      "}";
     function sh(t, s) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
     const prog = gl.createProgram();
     gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
     gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
     gl.linkProgram(prog); gl.useProgram(prog);
 
-    const t = (1 + Math.sqrt(5)) / 2;
-    let V = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]];
-    const norm = Math.hypot(1, t); V = V.map((v) => v.map((c) => c / norm));
-    const idx = [];
-    for (let i = 0; i < V.length; i++) for (let j = i + 1; j < V.length; j++) {
-      const dx = V[i][0] - V[j][0], dy = V[i][1] - V[j][1], dz = V[i][2] - V[j][2];
-      if (Math.abs(Math.hypot(dx, dy, dz) - 1.05) < 0.06) idx.push(i, j);  // ~unit edges
-    }
-    const pos = new Float32Array(idx.map((i) => V[i]).flat());
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, pos, gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, "p"), mvp = gl.getUniformLocation(prog, "mvp");
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+    const aPos = gl.getAttribLocation(prog, "aPos");
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, br, gl.STATIC_DRAW);
+    const aBright = gl.getAttribLocation(prog, "aBright");
+    gl.enableVertexAttribArray(aBright);
+    gl.vertexAttribPointer(aBright, 1, gl.FLOAT, false, 0, 0);
+
+    const mvp = gl.getUniformLocation(prog, "uMVP");
+    gl.uniform1f(gl.getUniformLocation(prog, "uInner"), R0);
+    gl.uniform1f(gl.getUniformLocation(prog, "uOuter"), R1);
+    gl.uniform1f(gl.getUniformLocation(prog, "uSize"), 1.5 * (cv.height / 180));
+
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);     // additive glow
     gl.clearColor(0, 0, 0, 1);
 
     function mul(a, b) { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; }
@@ -270,26 +310,35 @@
     function rotY(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]); }
     function trans(x, y, z) { return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1]); }
 
-    let rx = -0.45, ry = 0.62, drag = false, px = 0, py = 0, spin = 0.009;
+    let pitch = -0.95, yaw = 0.35, drag = false, px = 0, py = 0;
+    const SPIN = 0.22;                       // rad/s
     const wrap = $("#glWrap");
     wrap.addEventListener("pointerdown", (e) => { drag = true; px = e.clientX; py = e.clientY; wrap.setPointerCapture(e.pointerId); });
-    wrap.addEventListener("pointermove", (e) => { if (!drag) return; ry += (e.clientX - px) * 0.01; rx += (e.clientY - py) * 0.01; px = e.clientX; py = e.clientY; });
+    wrap.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      yaw += (e.clientX - px) * 0.01;
+      pitch = Math.max(-1.5, Math.min(0.25, pitch + (e.clientY - py) * 0.01));
+      px = e.clientX; py = e.clientY;
+    });
     const end = (e) => { drag = false; try { wrap.releasePointerCapture(e.pointerId); } catch (_) {} };
     wrap.addEventListener("pointerup", end); wrap.addEventListener("pointercancel", end);
 
     gl.viewport(0, 0, cv.width, cv.height);
-    let last = performance.now(), frames = 0, fAcc = 0;
+    let last = performance.now(), frames = 0, fAcc = 0, ang = 0;
     (function loop(now) {
-      const w = wins.gl; if (w && w.open && !w.min) {
-        if (!drag) { ry += spin; rx += spin * 0.35; }
+      const dt = (now - last) / 1000;
+      const w = wins.gl;
+      if (w && w.open && !w.min) {
+        ang += SPIN * dt;
         const proj = persp(Math.PI / 3, cv.width / cv.height);
-        const model = mul(trans(0, 0, -2.8), mul(rotX(rx), rotY(ry)));
+        const model = mul(trans(0, 0, -2.8), mul(rotX(pitch), rotY(yaw + ang)));
         gl.uniformMatrix4fv(mvp, false, mul(proj, model));
         gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.drawArrays(gl.LINES, 0, idx.length);
-        frames++; fAcc += now - last; last = now;
+        gl.drawArrays(gl.POINTS, 0, N);
+        frames++; fAcc += now - last;
         if (fAcc > 500) { $("#fps").textContent = Math.round(frames * 1000 / fAcc) + " fps"; frames = 0; fAcc = 0; }
       }
+      last = now;
       requestAnimationFrame(loop);
     })(performance.now());
   }
