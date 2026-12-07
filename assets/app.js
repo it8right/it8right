@@ -42,7 +42,7 @@
     booted = true;
     splash.classList.add("hidden");
     desktop.classList.remove("hidden");
-    ["dos", "gl"].forEach(openWin);
+    ["dos", "gl", "contacts"].forEach(openWin);
     requestAnimationFrame(() => setTimeout(clampAll, 30));
   }
   bootEl.addEventListener("click", () => toSplash());
@@ -310,14 +310,14 @@
     function rotY(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]); }
     function trans(x, y, z) { return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1]); }
 
-    let pitch = -0.95, yaw = 0.35, drag = false, px = 0, py = 0;
+    let pitch = 0.61, yaw = 0.35, drag = false, px = 0, py = 0;   // ~35° above the disc plane
     const SPIN = 0.22;                       // rad/s
     const wrap = $("#glWrap");
     wrap.addEventListener("pointerdown", (e) => { drag = true; px = e.clientX; py = e.clientY; wrap.setPointerCapture(e.pointerId); });
     wrap.addEventListener("pointermove", (e) => {
       if (!drag) return;
       yaw += (e.clientX - px) * 0.01;
-      pitch = Math.max(-1.5, Math.min(0.25, pitch + (e.clientY - py) * 0.01));
+      pitch = Math.max(-1.35, Math.min(1.35, pitch + (e.clientY - py) * 0.01));
       px = e.clientX; py = e.clientY;
     });
     const end = (e) => { drag = false; try { wrap.releasePointerCapture(e.pointerId); } catch (_) {} };
