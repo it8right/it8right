@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>it8right — desktop</title>
+<meta name="description" content="it8right — monochrome Windows 95 desktop" />
+<meta name="color-scheme" content="dark" />
+<link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+
+<!-- ============ icon sprite (monochrome pixel art, 32x32) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="g-pc" viewBox="0 0 32 32" shape-rendering="crispEdges">
+      <rect x="2" y="4" width="28" height="20" fill="#c0c0c0"/>
+      <rect x="2" y="4" width="28" height="20" fill="none" stroke="#000"/>
+      <rect x="3" y="5" width="26" height="2" fill="#fff"/>
+      <rect x="27" y="5" width="2" height="18" fill="#808080"/>
+      <rect x="5" y="8" width="22" height="12" fill="#000"/>
+      <rect x="7" y="11" width="12" height="2" fill="#fff"/>
+      <rect x="7" y="15" width="16" height="2" fill="#808080"/>
+      <rect x="12" y="24" width="8" height="3" fill="#c0c0c0"/>
+      <rect x="12" y="24" width="8" height="1" fill="#fff"/>
+      <rect x="8" y="27" width="16" height="3" fill="#c0c0c0"/>
+      <rect x="8" y="27" width="16" height="1" fill="#fff"/>
+      <rect x="23" y="27" width="1" height="3" fill="#808080"/>
+    </symbol>
+    <symbol id="g-dos" viewBox="0 0 32 32" shape-rendering="crispEdges">
+      <rect x="2" y="3" width="28" height="22" fill="#000"/>
+      <rect x="2" y="3" width="28" height="22" fill="none" stroke="#c0c0c0"/>
+      <rect x="3" y="4" width="26" height="1" fill="#808080"/>
+      <rect x="6" y="9" width="4" height="2" fill="#fff"/>
+      <rect x="11" y="9" width="3" height="2" fill="#fff"/>
+      <rect x="6" y="13" width="10" height="2" fill="#808080"/>
+      <rect x="6" y="17" width="7" height="2" fill="#808080"/>
+      <rect x="14" y="26" width="4" height="4" fill="#c0c0c0"/>
+      <rect x="10" y="30" width="12" height="2" fill="#c0c0c0"/>
+      <rect x="10" y="30" width="12" height="1" fill="#fff"/>
+    </symbol>
+    <symbol id="g-gl" viewBox="0 0 32 32" shape-rendering="crispEdges">
+      <rect x="3" y="3" width="26" height="26" fill="#000"/>
+      <rect x="3" y="3" width="26" height="26" fill="none" stroke="#808080"/>
+      <g fill="none" stroke="#fff" stroke-width="1">
+        <path d="M16 5 L26 11 L26 21 L16 27 L6 21 L6 11 Z"/>
+        <path d="M16 5 L16 27"/>
+        <path d="M6 11 L16 16 L26 11"/>
+        <path d="M6 21 L16 16 L26 21"/>
+      </g>
+    </symbol>
+    <symbol id="g-snake" viewBox="0 0 32 32" shape-rendering="crispEdges">
+      <rect x="4" y="22" width="8" height="6" fill="#c0c0c0"/>
+      <rect x="10" y="16" width="8" height="8" fill="#c0c0c0"/>
+      <rect x="16" y="10" width="8" height="8" fill="#c0c0c0"/>
+      <rect x="22" y="6" width="6" height="6" fill="#fff"/>
+      <rect x="23" y="7" width="2" height="2" fill="#000"/>
+    </symbol>
+    <symbol id="g-tg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+      <circle cx="16" cy="16" r="15" fill="#c0c0c0" stroke="#000"/>
+      <path d="M7 15 L25 8 L21 25 L15 19 Z" fill="#fff" stroke="#000"/>
+      <path d="M15 19 L25 8" stroke="#000" fill="none"/>
+      <path d="M15 19 L15 24 L17.5 21.5" fill="#c0c0c0" stroke="#000"/>
+    </symbol>
+    <symbol id="g-mail" viewBox="0 0 32 32" shape-rendering="crispEdges">
+      <rect x="3" y="7" width="26" height="18" fill="#c0c0c0" stroke="#000"/>
+      <path d="M3 8 L16 18 L29 8" fill="none" stroke="#000"/>
+      <path d="M3 8 L16 17 L29 8" fill="none" stroke="#fff"/>
+    </symbol>
+    <symbol id="g-bin" viewBox="0 0 32 32" shape-rendering="crispEdges">
+      <rect x="7" y="8" width="18" height="3" fill="#c0c0c0" stroke="#000"/>
+      <rect x="13" y="5" width="6" height="3" fill="#c0c0c0" stroke="#000"/>
+      <path d="M8 11 L10 28 L22 28 L24 11 Z" fill="#c0c0c0" stroke="#000"/>
+      <rect x="12" y="13" width="2" height="12" fill="#fff"/>
+      <rect x="15" y="13" width="2" height="12" fill="#808080"/>
+      <rect x="18" y="13" width="2" height="12" fill="#fff"/>
+    </symbol>
+    <symbol id="g-flag" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="1" y="2" width="6" height="5" fill="#fff"/>
+      <rect x="8" y="2" width="6" height="5" fill="#808080"/>
+      <rect x="1" y="8" width="6" height="5" fill="#808080"/>
+      <rect x="8" y="8" width="6" height="5" fill="#fff"/>
+      <rect x="1" y="2" width="13" height="11" fill="none" stroke="#000"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ boot ============ -->
+<div id="boot" class="screen" title="click to skip">
+  <pre id="bootText"></pre>
+</div>
+
+<!-- ============ splash ============ -->
+<div id="splash" class="screen hidden">
+  <div class="logo"><b>IT8RIGHT&nbsp;95</b><span>monochrome edition</span></div>
+  <div class="bar"><i></i></div>
+</div>
+
+<!-- ============ shutdown ============ -->
+<div id="shut" class="screen hidden">
+  <div>
+    <p>It&rsquo;s now safe to turn off<br/>your computer.</p>
+    <button class="btn" id="reboot">Restart</button>
+  </div>
+</div>
+
+<!-- ============ desktop ============ -->
+<div id="desktop" class="hidden">
+  <div id="icons">
+    <button class="icon" data-open="about" tabindex="0"><svg class="glyph"><use href="#g-pc"/></svg><span class="label">My&nbsp;Computer</span></button>
+    <button class="icon" data-open="dos"   tabindex="0"><svg class="glyph"><use href="#g-dos"/></svg><span class="label">MS-DOS</span></button>
+    <button class="icon" data-open="gl"    tabindex="0"><svg class="glyph"><use href="#g-gl"/></svg><span class="label">webgl.exe</span></button>
+    <button class="icon" data-open="snake" tabindex="0"><svg class="glyph"><use href="#g-snake"/></svg><span class="label">snake.exe</span></button>
+    <a class="icon" href="https://t.me/it8right" target="_blank" rel="noopener"><svg class="glyph"><use href="#g-tg"/></svg><span class="label">Telegram</span></a>
+    <a class="icon" href="mailto:nextupdeveloper@proton.me"><svg class="glyph"><use href="#g-mail"/></svg><span class="label">Mail</span></a>
+    <button class="icon" data-open="bin"   tabindex="0"><svg class="glyph"><use href="#g-bin"/></svg><span class="label">Recycle&nbsp;Bin</span></button>
+  </div>
+
+  <div id="windows">
+
+    <!-- About -->
+    <section class="window" data-win="about" data-title="about.txt - Notepad" data-icon="g-pc" style="left:120px;top:48px;width:330px">
+      <div class="titlebar"><svg class="tico"><use href="#g-pc"/></svg><span class="tt">about.txt - Notepad</span>
+        <button class="tbtn" data-act="min">_</button><button class="tbtn" data-act="max">&#9723;</button><button class="tbtn" data-act="close">&#10005;</button>
+      </div>
+      <div class="membar">File&nbsp;&nbsp;Edit&nbsp;&nbsp;Search&nbsp;&nbsp;Help</div>
+      <div class="body">
+        <div class="paper mono">
+it8right
+
+web, and sometimes beyond.
+stack: html &middot; css &middot; python &middot; js &middot; webgl
+
+telegram : @it8right
+e-mail   : nextupdeveloper@proton.me</div>
+      </div>
+    </section>
+
+    <!-- Terminal -->
+    <section class="window" data-win="dos" data-title="MS-DOS Prompt" data-icon="g-dos" style="left:470px;top:70px;width:400px">
+      <div class="titlebar"><svg class="tico"><use href="#g-dos"/></svg><span class="tt">MS-DOS Prompt</span>
+        <button class="tbtn" data-act="min">_</button><button class="tbtn" data-act="max">&#9723;</button><button class="tbtn" data-act="close">&#10005;</button>
+      </div>
+      <div class="body"><pre class="term" id="term"></pre></div>
+    </section>
+
+    <!-- WebGL -->
+    <section class="window" data-win="gl" data-title="webgl.exe" data-icon="g-gl" style="left:170px;top:300px;width:260px">
+      <div class="titlebar"><svg class="tico"><use href="#g-gl"/></svg><span class="tt">webgl.exe</span>
+        <button class="tbtn" data-act="min">_</button><button class="tbtn" data-act="max">&#9723;</button><button class="tbtn" data-act="close">&#10005;</button>
+      </div>
+      <div class="body">
+        <div id="glWrap"><canvas id="gl" width="240" height="180"></canvas></div>
+        <div class="stat"><span>drag to rotate</span><span id="fps">&mdash;</span></div>
+      </div>
+    </section>
+
+    <!-- Snake -->
+    <section class="window" data-win="snake" data-title="snake.exe" data-icon="g-snake" style="left:520px;top:320px;width:200px">
+      <div class="titlebar"><svg class="tico"><use href="#g-snake"/></svg><span class="tt">snake.exe</span>
+        <button class="tbtn" data-act="min">_</button><button class="tbtn" data-act="max">&#9723;</button><button class="tbtn" data-act="close">&#10005;</button>
+      </div>
+      <div class="body">
+        <div id="snakeWrap"><canvas id="snake" width="150" height="150"></canvas></div>
+        <div class="stat"><span>eaten: <b id="eaten">0</b></span><span>len: <b>3</b>&nbsp;locked</span></div>
+        <div class="stat dim"><span>arrows / wasd to steer</span><span id="auto">AUTO</span></div>
+      </div>
+    </section>
+
+    <!-- Recycle -->
+    <section class="window" data-win="bin" data-title="Recycle Bin" data-icon="g-bin" style="left:360px;top:170px;width:300px">
+      <div class="titlebar"><svg class="tico"><use href="#g-bin"/></svg><span class="tt">Recycle Bin</span>
+        <button class="tbtn" data-act="min">_</button><button class="tbtn" data-act="max">&#9723;</button><button class="tbtn" data-act="close">&#10005;</button>
+      </div>
+      <div class="membar">File&nbsp;&nbsp;Edit&nbsp;&nbsp;View&nbsp;&nbsp;Help</div>
+      <div class="body"><div class="paper mono dim">(empty)</div></div>
+    </section>
+
+  </div>
+
+  <!-- Start menu -->
+  <div id="startmenu" class="hidden">
+    <div class="side">IT8RIGHT&nbsp;95</div>
+    <ul>
+      <li data-open="dos"><svg class="tico" style="width:16px;height:16px"><use href="#g-dos"/></svg>MS-DOS Prompt</li>
+      <li data-open="snake"><svg class="tico" style="width:16px;height:16px"><use href="#g-snake"/></svg>snake.exe</li>
+      <li data-open="gl"><svg class="tico" style="width:16px;height:16px"><use href="#g-gl"/></svg>webgl.exe</li>
+      <li class="sep"></li>
+      <li data-open="about"><svg class="tico" style="width:16px;height:16px"><use href="#g-pc"/></svg>about.txt</li>
+      <li data-open="bin"><svg class="tico" style="width:16px;height:16px"><use href="#g-bin"/></svg>Recycle Bin</li>
+      <li class="sep"></li>
+      <li data-act="shutdown">Shut Down...</li>
+    </ul>
+  </div>
+
+  <!-- Taskbar -->
+  <div id="taskbar">
+    <button class="btn" id="start"><svg class="flag"><use href="#g-flag"/></svg>Start</button>
+    <div id="tasks"></div>
+    <div id="tray"><span id="clock">--:--</span></div>
+  </div>
+</div>
+
+<script src="./assets/app.js" defer></script>
+</body>
+</html>
