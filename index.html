@@ -59,6 +59,14 @@
       <rect x="15" y="13" width="2" height="12" fill="#808080"/>
       <rect x="18" y="13" width="2" height="12" fill="#fff"/>
     </symbol>
+    <symbol id="g-txt" viewBox="0 0 32 32" shape-rendering="crispEdges">
+      <rect x="6" y="2" width="20" height="28" fill="#fff" stroke="#000"/>
+      <path d="M20 2 L26 8 L20 8 Z" fill="#c0c0c0" stroke="#000"/>
+      <rect x="9" y="13" width="14" height="2" fill="#808080"/>
+      <rect x="9" y="17" width="14" height="2" fill="#808080"/>
+      <rect x="9" y="21" width="9" height="2" fill="#808080"/>
+      <rect x="9" y="25" width="12" height="2" fill="#808080"/>
+    </symbol>
     <symbol id="g-flag" viewBox="0 0 16 16" shape-rendering="crispEdges">
       <rect x="1" y="2" width="6" height="5" fill="#fff"/>
       <rect x="8" y="2" width="6" height="5" fill="#808080"/>
@@ -92,6 +100,7 @@
 <div id="desktop" class="hidden">
   <div id="icons">
     <button class="icon" data-open="about" tabindex="0"><svg class="glyph"><use href="#g-pc"/></svg><span class="label">My&nbsp;Computer</span></button>
+    <button class="icon" data-open="contacts" tabindex="0"><svg class="glyph"><use href="#g-txt"/></svg><span class="label">contacts.txt</span></button>
     <button class="icon" data-open="dos"   tabindex="0"><svg class="glyph"><use href="#g-dos"/></svg><span class="label">MS-DOS</span></button>
     <button class="icon" data-open="gl"    tabindex="0"><svg class="glyph"><use href="#g-gl"/></svg><span class="label">webgl.exe</span></button>
     <button class="icon" data-open="bin"   tabindex="0"><svg class="glyph"><use href="#g-bin"/></svg><span class="label">Recycle&nbsp;Bin</span></button>
@@ -111,6 +120,21 @@ it8right
 
 web, and sometimes beyond.
 stack: html &middot; css &middot; python &middot; js &middot; webgl
+
+telegram : @it8right
+e-mail   : nextupdeveloper@proton.me</div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="window" data-win="contacts" data-title="contacts.txt - Notepad" data-icon="g-txt" style="left:150px;top:120px;width:330px">
+      <div class="titlebar"><svg class="tico"><use href="#g-txt"/></svg><span class="tt">contacts.txt - Notepad</span>
+        <button class="tbtn" data-act="min">_</button><button class="tbtn" data-act="max">&#9723;</button><button class="tbtn" data-act="close">&#10005;</button>
+      </div>
+      <div class="membar">File&nbsp;&nbsp;Edit&nbsp;&nbsp;Search&nbsp;&nbsp;Help</div>
+      <div class="body">
+        <div class="paper mono">
+it8right &mdash; contacts
 
 telegram : @it8right
 e-mail   : nextupdeveloper@proton.me</div>
@@ -154,6 +178,7 @@ e-mail   : nextupdeveloper@proton.me</div>
       <li data-open="dos"><svg class="tico" style="width:16px;height:16px"><use href="#g-dos"/></svg>MS-DOS Prompt</li>
       <li data-open="gl"><svg class="tico" style="width:16px;height:16px"><use href="#g-gl"/></svg>webgl.exe</li>
       <li class="sep"></li>
+      <li data-open="contacts"><svg class="tico" style="width:16px;height:16px"><use href="#g-txt"/></svg>contacts.txt</li>
       <li data-open="about"><svg class="tico" style="width:16px;height:16px"><use href="#g-pc"/></svg>about.txt</li>
       <li data-open="bin"><svg class="tico" style="width:16px;height:16px"><use href="#g-bin"/></svg>Recycle Bin</li>
       <li class="sep"></li>
