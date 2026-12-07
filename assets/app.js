@@ -42,7 +42,7 @@
     booted = true;
     splash.classList.add("hidden");
     desktop.classList.remove("hidden");
-    ["dos", "gl", "contacts"].forEach(openWin);
+    ["dos", "contacts", "gl"].forEach((id) => { try { openWin(id); } catch (e) {} });
     requestAnimationFrame(() => setTimeout(clampAll, 30));
   }
   bootEl.addEventListener("click", () => toSplash());
